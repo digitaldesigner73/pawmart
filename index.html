@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PawMart — полный каталог с картинками</title>
+  <title>PawMart — каталог и промокоды</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
@@ -853,7 +853,6 @@
       overflow: hidden;
     }
 
-    /* Картинка товара */
     .card__image img {
       width: 100%;
       height: 100%;
@@ -1115,7 +1114,6 @@
       margin: 0 auto 1.5rem;
     }
 
-    /* Фильтры категорий */
     .catalog-filters {
       display: flex;
       flex-wrap: wrap;
@@ -1151,11 +1149,306 @@
       box-shadow: 0 6px 14px -4px rgba(92, 191, 58, 0.5);
     }
 
-    /* Сетка полного каталога: 4 колонки */
     .catalog-full__grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1.5rem;
+    }
+
+    /* ===== ПАНЕЛЬ ПРОМОКОДОВ ===== */
+    .promo-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(15, 31, 15, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 250;
+    }
+
+    .promo-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .promo-modal {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2rem;
+      width: min(520px, 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+      transform: translateY(20px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .promo-panel.is-open .promo-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .promo-modal__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .promo-modal__title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .promo-modal__close {
+      background: var(--badge-bg);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .promo-modal__close:hover {
+      background: #D4ECCA;
+      transform: rotate(90deg);
+    }
+
+    .promo-modal__text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .promo-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .promo-form__input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--card-border);
+      border-radius: 40px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      min-width: 0;
+    }
+
+    .promo-form__input::placeholder {
+      color: #9AB29A;
+    }
+
+    .promo-form__input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(92, 191, 58, 0.15);
+    }
+
+    .promo-form__button {
+      padding: 0.75rem 1.25rem;
+      border: none;
+      border-radius: 40px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 6px 14px -4px rgba(92, 191, 58, 0.5);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .promo-form__button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .promo-form__button:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .promo-message {
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      display: none;
+      animation: fadeUp 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+      margin-bottom: 0.5rem;
+    }
+
+    .promo-message.is-visible {
+      display: block;
+    }
+
+    .promo-message--success {
+      background: var(--badge-bg);
+      color: var(--accent-dark);
+      border: 1px solid #C5DFBA;
+    }
+
+    .promo-message--error {
+      background: #FFF0F0;
+      color: #D9531E;
+      border: 1px solid #FFD4C4;
+    }
+
+    .promo-active {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--badge-bg);
+      border-radius: 16px;
+      border: 1px dashed #C5DFBA;
+      margin-top: 1rem;
+    }
+
+    .promo-active__info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .promo-active__code {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      word-break: break-all;
+    }
+
+    .promo-active__desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .promo-active__remove {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #D9531E;
+      padding: 0.35rem 0.65rem;
+      border-radius: 40px;
+      transition: background-color var(--transition);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .promo-active__remove:hover {
+      background: #FFF0E6;
+    }
+
+    /* Список доступных промокодов в модалке */
+    .promo-list {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .promo-list__title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .promo-list__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--bg-hero);
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      margin-bottom: 0.4rem;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .promo-list__item:hover {
+      border-color: #C5DFBA;
+      background: #F0F8EC;
+    }
+
+    .promo-list__code {
+      font-family: 'Inter', monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .promo-list__desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .promo-list__use {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .promo-list__use:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .discount-badge {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 40px;
+      background: var(--badge-hot-bg);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(255, 107, 53, 0.3);
+      animation: fadeUp 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    .discount-badge.is-visible {
+      display: inline-flex;
     }
 
     /* ===== Анимации ===== */
@@ -1260,6 +1553,10 @@
 
       .catalog-full { padding: 2.5rem 1rem 3rem; }
       .catalog-full__grid { grid-template-columns: 1fr; gap: 1.25rem; }
+
+      .promo-modal { padding: 1.5rem; }
+      .promo-form { flex-direction: column; }
+      .promo-form__button { width: 100%; }
     }
 
     @media (max-width: 380px) {
@@ -1291,7 +1588,7 @@
           <button type="submit" class="search__button" aria-label="Найти">🔍</button>
         </form>
 
-        <span class="discount-badge" id="discountBadge" style="display:none;">−10%</span>
+        <span class="discount-badge" id="discountBadge">−10%</span>
 
         <button class="header-action header-action--fav" id="favButton" aria-label="Открыть избранное">
           <span class="header-action__icon" aria-hidden="true">❤️</span>
@@ -1343,7 +1640,7 @@
         <button class="promo-modal__close" id="promoClose" aria-label="Закрыть окно промокодов">✕</button>
       </div>
       <p class="promo-modal__text">
-        Введите промокод и получите скидку на все товары. Попробуйте <strong>123456789</strong> — скидка <strong>−10%</strong>!
+        Введите промокод и получите скидку на все товары. Ниже — список доступных промокодов.
       </p>
       <form class="promo-form" id="promoForm" autocomplete="off">
         <input type="text" class="promo-form__input" id="promoInput" placeholder="Введите промокод..." aria-label="Промокод" maxlength="20">
@@ -1356,6 +1653,12 @@
           <span class="promo-active__desc">Скидка −10% на все товары</span>
         </div>
         <button class="promo-active__remove" id="promoRemove" type="button">Убрать</button>
+      </div>
+
+      <!-- Список доступных промокодов -->
+      <div class="promo-list" id="promoList">
+        <div class="promo-list__title">Доступные промокоды</div>
+        <!-- Заполняется через JS -->
       </div>
     </div>
   </div>
@@ -1663,14 +1966,13 @@
     </div>
   </section>
 
-  <!-- ======= ПОЛНЫЙ КАТАЛОГ (больше карточек с картинками) ======= -->
+  <!-- ======= ПОЛНЫЙ КАТАЛОГ ======= -->
   <section class="catalog-full" id="catalogFull">
     <div class="catalog-full__container">
       <div class="catalog-full__head">
         <h2 class="catalog-full__title">Полный каталог</h2>
         <p class="catalog-full__subtitle">Более 20 товаров для ваших питомцев — с фотографиями, отзывами и актуальным наличием</p>
 
-        <!-- Фильтры по категориям -->
         <div class="catalog-filters" id="catalogFilters" role="tablist" aria-label="Фильтр по категориям">
           <button class="catalog-filter is-active" data-category="all" type="button">Все товары</button>
           <button class="catalog-filter" data-category="Лакомства" type="button">Лакомства</button>
@@ -1683,7 +1985,6 @@
         </div>
       </div>
 
-      <!-- Сетка полного каталога (рендерится через JS) -->
       <div class="catalog-full__grid" id="catalogFullGrid"></div>
     </div>
   </section>
@@ -1760,7 +2061,16 @@
     function bumpCounter(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 
     /* ===== ПРОМОКОДЫ ===== */
-    const PROMO_CODES = { '123456789': { discount: 0.1, label: '−10% на все товары' } };
+    // Расширенный список промокодов
+    const PROMO_CODES = {
+      '123456789': { discount: 0.10, label: '−10% на все товары' },
+      'PAWMART15': { discount: 0.15, label: '−15% на все товары' },
+      'PAW20':     { discount: 0.20, label: '−20% на все товары' },
+      'CATLOVE25': { discount: 0.25, label: '−25% на все товары' },
+      'DOG50':     { discount: 0.30, label: '−30% на все товары' },
+      'PETS10':    { discount: 0.10, label: '−10% на все товары' },
+    };
+
     let activePromo = null;
 
     const promoNavBtn = document.getElementById('promoNavBtn');
@@ -1773,6 +2083,7 @@
     const promoActiveCode = document.getElementById('promoActiveCode');
     const promoRemove = document.getElementById('promoRemove');
     const discountBadge = document.getElementById('discountBadge');
+    const promoList = document.getElementById('promoList');
 
     function openPromo() {
       promoPanel.classList.add('is-open');
@@ -1794,40 +2105,85 @@
     function updatePromoUI() {
       if (activePromo) {
         discountBadge.textContent = '−' + Math.round(activePromo.discount * 100) + '%';
-        discountBadge.style.display = 'inline-flex';
+        discountBadge.classList.add('is-visible');
         promoActive.style.display = 'flex';
         promoActiveCode.textContent = activePromo.code;
       } else {
-        discountBadge.style.display = 'none';
+        discountBadge.classList.remove('is-visible');
         promoActive.style.display = 'none';
       }
       updateAllPrices();
     }
 
-    promoForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const code = promoInput.value.trim();
-      if (!code) return showPromoMessage('Введите промокод', 'error');
-      const promo = PROMO_CODES[code];
+    // Применение промокода
+    function applyPromoCode(code) {
+      const cleanCode = code.trim().toUpperCase();
+      if (!cleanCode) {
+        showPromoMessage('Введите промокод', 'error');
+        return false;
+      }
+
+      const promo = PROMO_CODES[cleanCode];
       if (promo) {
-        activePromo = { code, discount: promo.discount };
+        activePromo = { code: cleanCode, discount: promo.discount };
         updatePromoUI();
         showPromoMessage(`✓ Промокод применён: ${promo.label}`, 'success');
         promoInput.value = '';
+        console.log('🎟️ Применён промокод:', cleanCode, '—', promo.label);
+        return true;
       } else {
-        showPromoMessage('✗ Неверный промокод. Попробуйте 123456789', 'error');
+        showPromoMessage('✗ Неверный промокод. Посмотрите список доступных.', 'error');
+        return false;
       }
+    }
+
+    promoForm.addEventListener('submit', e => {
+      e.preventDefault();
+      applyPromoCode(promoInput.value);
     });
 
     promoRemove.addEventListener('click', () => {
       activePromo = null;
       updatePromoUI();
       hidePromoMessage();
+      console.log('🎟️ Промокод убран');
     });
 
     promoNavBtn.addEventListener('click', openPromo);
     promoClose.addEventListener('click', closePromo);
     promoPanel.addEventListener('click', e => { if (e.target === promoPanel) closePromo(); });
+
+    // Рендер списка доступных промокодов
+    function renderPromoList() {
+      const listContainer = promoList.querySelector('.promo-list__title');
+      const titleEl = document.createElement('div');
+      titleEl.className = 'promo-list__title';
+      titleEl.textContent = 'Доступные промокоды';
+
+      // Очищаем всё, кроме заголовка
+      promoList.innerHTML = '';
+      promoList.appendChild(titleEl);
+
+      Object.entries(PROMO_CODES).forEach(([code, info]) => {
+        const item = document.createElement('div');
+        item.className = 'promo-list__item';
+        item.innerHTML = `
+          <span class="promo-list__code">${code}</span>
+          <span class="promo-list__desc">${info.label}</span>
+          <button class="promo-list__use" type="button" data-code="${code}">Использовать</button>
+        `;
+        promoList.appendChild(item);
+      });
+
+      // Делегирование событий на кнопки «Использовать»
+      promoList.addEventListener('click', e => {
+        const btn = e.target.closest('.promo-list__use');
+        if (!btn) return;
+        const code = btn.dataset.code;
+        promoInput.value = code;
+        applyPromoCode(code);
+      });
+    }
 
     function applyDiscount(price) {
       if (!activePromo) return price;
@@ -1957,7 +2313,8 @@
       if (cart.length === 0) return;
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const total = activePromo ? Math.round(subtotal * (1 - activePromo.discount)) : subtotal;
-      console.log('🛍 Заказ на сумму:', formatPrice(total));
+      console.log('🛍 Заказ на сумму:', formatPrice(total),
+        activePromo ? `(скидка ${activePromo.discount * 100}% по промокоду ${activePromo.code})` : '');
       const original = cartCheckout.textContent;
       cartCheckout.textContent = '✓ Заказ оформлен!';
       cartCheckout.disabled = true;
@@ -2067,39 +2424,25 @@
     });
 
     /* ===== ДАННЫЕ ПОЛНОГО КАТАЛОГА ===== */
-    // 20+ товаров с картинками
     const FULL_CATALOG = [
-      // Лакомства
       { id: 'f1', category: 'Лакомства', name: 'Лакомство «Мясные палочки»', desc: 'Сочные палочки из курицы и говядины для дрессировки.', price: 249, stock: 'В наличии: 30', low: false, img: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=400&h=300&fit=crop&auto=format&q=70', icon: '🦴', review: 'Собака выполняет команды за палочку!', stars: '★★★★★', avatar: 'К' },
       { id: 'f2', category: 'Лакомства', name: 'Кошачьи подушечки с лососем', desc: 'Мягкие подушечки с натуральным лососем, 60 г.', price: 189, stock: 'В наличии: 18', low: false, img: 'https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=400&h=300&fit=crop&auto=format&q=70', icon: '🐟', review: 'Кошка съедает всё за секунду.', stars: '★★★★★', avatar: 'Л' },
       { id: 'f3', category: 'Лакомства', name: 'Жевательная кость «Трио»', desc: 'Долгоиграющее лакомство для крупных собак.', price: 399, stock: 'Осталось: 4', low: true, img: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=300&fit=crop&auto=format&q=70', icon: '🦴', review: 'Хватает на несколько дней!', stars: '★★★★☆', avatar: 'Д' },
-
-      // Для кошек
       { id: 'f4', category: 'Для кошек', name: 'Лежанка-облако', desc: 'Мягкая лежанка с бортиками для уютного сна.', price: 1490, stock: 'В наличии: 7', low: false, img: 'https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=400&h=300&fit=crop&auto=format&q=70', icon: '🛏️', review: 'Кот не выходит из лежанки!', stars: '★★★★★', avatar: 'А' },
       { id: 'f5', category: 'Для кошек', name: 'Игровой комплекс «Дерево»', desc: 'Многоуровневый комплекс с домиком и гамаком.', price: 5990, stock: 'В наличии: 3', low: false, img: 'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=400&h=300&fit=crop&auto=format&q=70', icon: '🌳', review: 'Собрали за час, коты довольны.', stars: '★★★★★', avatar: 'В' },
       { id: 'f6', category: 'Для кошек', name: 'Наполнитель для туалета', desc: 'Комкующийся наполнитель из бентонита, 5 кг.', price: 420, stock: 'В наличии: 20', low: false, img: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=400&h=300&fit=crop&auto=format&q=70', icon: '🧺', review: 'Хорошо комкуется, без запаха.', stars: '★★★★☆', avatar: 'Н' },
-
-      // Игрушки
       { id: 'f7', category: 'Игрушки', name: 'Мяч-тренажёр «Прыгун»', desc: 'Прочный мяч для активных игр на улице.', price: 349, stock: 'В наличии: 14', low: false, img: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=400&h=300&fit=crop&auto=format&q=70', icon: '🎾', review: 'Не разгрызается, отличный мяч.', stars: '★★★★★', avatar: 'И' },
       { id: 'f8', category: 'Игрушки', name: 'Канат для перетягивания', desc: 'Плетёный канат для активных игр с собакой.', price: 279, stock: 'В наличии: 22', low: false, img: 'https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=400&h=300&fit=crop&auto=format&q=70', icon: '🪢', review: 'Любимая игрушка нашей собаки!', stars: '★★★★★', avatar: 'М' },
       { id: 'f9', category: 'Игрушки', name: 'Мышка-дразнилка', desc: 'Игрушка на палочке с перьями для кошек.', price: 199, stock: 'Осталось: 5', low: true, img: 'https://images.unsplash.com/photo-1591768793355-74d04bb6608f?w=400&h=300&fit=crop&auto=format&q=70', icon: '🐭', review: 'Кошка прыгает как тигр!', stars: '★★★★☆', avatar: 'О' },
-
-      // Амуниция
       { id: 'f10', category: 'Амуниция', name: 'Поводок-рулетка 5 м', desc: 'Удобная рулетка с тормозом для прогулок.', price: 890, stock: 'В наличии: 9', low: false, img: 'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=300&fit=crop&auto=format&q=70', icon: '🦮', review: 'Удобно держать, не скользит.', stars: '★★★★★', avatar: 'Е' },
       { id: 'f11', category: 'Амуниция', name: 'Намордник кожаный', desc: 'Мягкий кожаный намордник для средних пород.', price: 690, stock: 'В наличии: 6', low: false, img: 'https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=400&h=300&fit=crop&auto=format&q=70', icon: '🐕', review: 'Собака привыкла за пару дней.', stars: '★★★★☆', avatar: 'С' },
       { id: 'f12', category: 'Амуниция', name: 'Ошейник светоотражающий', desc: 'Ошейник с отражающей полосой для вечерних прогулок.', price: 450, stock: 'В наличии: 16', low: false, img: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=400&h=300&fit=crop&auto=format&q=70', icon: '🔦', review: 'Видно издалека в темноте.', stars: '★★★★★', avatar: 'Т' },
-
-      // Гигиена
       { id: 'f13', category: 'Гигиена', name: 'Щётка-пуходёрка', desc: 'Мягкая щётка для вычёсывания шерсти.', price: 450, stock: 'В наличии: 15', low: false, img: 'https://images.unsplash.com/photo-1591768793355-74d04bb6608f?w=400&h=300&fit=crop&auto=format&q=70', icon: '🪥', review: 'Шерсть собирает отлично.', stars: '★★★★★', avatar: 'Н' },
       { id: 'f14', category: 'Гигиена', name: 'Когтерезка для кошек', desc: 'Острая когтерезка с защитой от перерезания.', price: 320, stock: 'В наличии: 12', low: false, img: 'https://images.unsplash.com/photo-1585232004423-244e0e6904e3?w=400&h=300&fit=crop&auto=format&q=70', icon: '✂️', review: 'Режет аккуратно, кошка не боится.', stars: '★★★★☆', avatar: 'Л' },
       { id: 'f15', category: 'Гигиена', name: 'Зубная паста для собак', desc: 'Паста с мятой для чистки зубов, 100 г.', price: 290, stock: 'В наличии: 10', low: false, img: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=400&h=300&fit=crop&auto=format&q=70', icon: '🦷', review: 'Собака не сопротивляется, пахнет мятой.', stars: '★★★★★', avatar: 'Д' },
-
-      // Посуда
       { id: 'f16', category: 'Посуда', name: 'Миска двойная на подставке', desc: 'Две керамические миски на регулируемой подставке.', price: 890, stock: 'Осталось: 2', low: true, img: 'https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=400&h=300&fit=crop&auto=format&q=70', icon: '🥣', review: 'Удобно для крупной собаки.', stars: '★★★★★', avatar: 'Д' },
       { id: 'f17', category: 'Посуда', name: 'Поилка-фонтан для кошек', desc: 'Автоматическая поилка с фильтром, 2 л.', price: 1590, stock: 'В наличии: 4', low: false, img: 'https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=400&h=300&fit=crop&auto=format&q=70', icon: '💧', review: 'Кошка пьёт больше воды, фонтан тихий.', stars: '★★★★★', avatar: 'А' },
       { id: 'f18', category: 'Посуда', name: 'Миска-непроливайка', desc: 'Миска с силиконовым бортиком для чистоты вокруг.', price: 390, stock: 'В наличии: 11', low: false, img: 'https://images.unsplash.com/photo-1585232004423-244e0e6904e3?w=400&h=300&fit=crop&auto=format&q=70', icon: '🍽️', review: 'Вода не разливается, удобно.', stars: '★★★★☆', avatar: 'И' },
-
-      // Уход
       { id: 'f19', category: 'Уход', name: 'Шампунь для лап с алоэ', desc: 'Мягкий шампунь для чистки лап после прогулок.', price: 320, stock: 'В наличии: 18', low: false, img: 'https://images.unsplash.com/photo-1585232004423-244e0e6904e3?w=400&h=300&fit=crop&auto=format&q=70', icon: '🧴', review: 'Хорошо очищает, не сушит кожу.', stars: '★★★★☆', avatar: 'С' },
       { id: 'f20', category: 'Уход', name: 'Кондиционер для шерсти', desc: 'Спрей для облегчения расчёсывания, 200 мл.', price: 410, stock: 'В наличии: 13', low: false, img: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=400&h=300&fit=crop&auto=format&q=70', icon: '✨', review: 'Шерсть стала мягкой и блестящей.', stars: '★★★★★', avatar: 'М' },
       { id: 'f21', category: 'Уход', name: 'Влажные салфетки для лап', desc: 'Салфетки с ромашкой для чистки лап, 80 шт.', price: 180, stock: 'В наличии: 25', low: false, img: 'https://images.unsplash.com/photo-1591768793355-74d04bb6608f?w=400&h=300&fit=crop&auto=format&q=70', icon: '🧻', review: 'Удобно брать на прогулку.', stars: '★★★★☆', avatar: 'О' },
@@ -2153,13 +2496,10 @@
           </article>`;
       }).join('');
 
-      // После рендера — привязываем обработчики
       bindCardEvents();
-      // Синхронизируем сердечки с избранным
       syncFavHearts();
     }
 
-    // Синхронизация сердечек на карточках с массивом favorites
     function syncFavHearts() {
       document.querySelectorAll('.card').forEach(card => {
         const nameEl = card.querySelector('.card__name');
@@ -2176,11 +2516,8 @@
       });
     }
 
-    // Привязка событий на все карточки (и старые, и новые)
     function bindCardEvents() {
       document.querySelectorAll('.card__button').forEach(button => {
-        // Чтобы не дублировать обработчики при повторном рендере, снимаем старые через clone?
-        // Проще: используем флаг
         if (button.dataset.bound === '1') return;
         button.dataset.bound = '1';
 
@@ -2227,7 +2564,6 @@
       });
     }
 
-    // Фильтры
     filtersContainer.addEventListener('click', e => {
       const btn = e.target.closest('.catalog-filter');
       if (!btn) return;
@@ -2237,7 +2573,6 @@
       renderFullCatalog(activeFilter);
     });
 
-    // Клик по «Каталог» в шапке — плавный скролл к полному каталогу
     document.getElementById('catalogNavBtn').addEventListener('click', e => {
       e.preventDefault();
       document.getElementById('catalogFull').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2249,6 +2584,7 @@
     renderFullCatalog('all');
     bindCardEvents();
     updatePromoUI();
+    renderPromoList();
   </script>
 </body>
 </html>
